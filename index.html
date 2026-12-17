@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Connor Randall: Full Stack Engineer</title>
-<meta name="description" content="Full stack engineer who owns enterprise web systems end to end from database schema through .NET services and messaging to React front ends.">
+<meta name="description" content="Full stack engineer who designs how data moves through enterprise systems, from upstream queues and databases through workers and APIs to React front ends, and then builds it.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -29,14 +29,13 @@
       <img class="avatar" src="assets/profile.png" alt="Portrait of Connor Randall" width="168" height="168">
       <a class="btn" href="assets/Connor_Randall_Resume.pdf" download="Connor_Randall_Resume.pdf">Download resume (PDF)</a>
     </div>
-    <h1>I take features from the database to the deployed UI.</h1>
-    <p class="thesis">Full stack engineer with ~5 years building and owning enterprise web systems end to end. I&rsquo;m not a front end developer who tolerates a thin API &mdash; I own the whole path, so a feature ships as <b>one engineer&rsquo;s work instead of a chain of handoffs.</b></p>
+    <h1>I design how data moves through a system, then build it.</h1>
+    <p class="thesis">Full stack engineer with ~5 years designing and delivering data-driven applications for a large third-party logistics provider. I work with architects, product owners, and operations from the first conversation, <b>find the gaps in requirements before they become rework,</b> and carry the design through workers, APIs, and the front end.</p>
 
     <div class="path mono">
-      <span class="node">MariaDB schema</span><span class="arw">&rarr;</span>
-      <span class="node">.NET API / worker</span><span class="arw">&rarr;</span>
-      <span class="node">RabbitMQ</span><span class="arw">&rarr;</span>
-      <span class="node">REST</span><span class="arw">&rarr;</span>
+      <span class="node">RabbitMQ / MariaDB / MySQL</span><span class="arw">&rarr;</span>
+      <span class="node">Sync &amp; processing workers</span><span class="arw">&rarr;</span>
+      <span class="node">Read &amp; write APIs</span><span class="arw">&rarr;</span>
       <span class="node">React / TypeScript</span>
     </div>
 
@@ -53,21 +52,21 @@
 
   <section id="work">
     <div class="sec-head"><h2>Selected work</h2><span class="rule"></span></div>
-    <p class="sec-sub">Case studies from production systems I own at NFI Industries. Each describes my own engineering contribution at an architectural level; proprietary code, infrastructure configuration, and customer data are intentionally excluded.</p>
+    <p class="sec-sub">Case studies from production systems I work on at NFI Industries, mostly from IMPACT (the Integration and Support teams' core platform) and Fleet View (fleet management). Each describes my own engineering contribution at an architectural level; proprietary code, infrastructure configuration, and customer data are intentionally excluded.</p>
 
     <!-- Customer Health -->
     <div class="entry">
       <div class="kind">Re-architecture</div>
       <div>
-        <h3>Customer Health: Real time integration monitoring</h3>
-        <p>Rebuilt a per customer health dashboard from a <b>client side bottleneck</b> which fired a separate API call per signal for every customer and aggregated in the browser  into a <b>server side worker</b> that precomputes health on a schedule, so the front end does a single read.</p>
+        <h3>Customer Health: Real-time integration monitoring</h3>
+        <p>Rebuilt a per-customer health dashboard from a <b>client-side bottleneck,</b> which fired a separate API call per signal for every customer and aggregated in the browser, into <b>scheduled server-side workers</b> that precompute a worst-of health status against per-customer thresholds, so the front end does a single read.</p>
         <div class="metrics">
-          <div class="metric"><div class="n mono">~350</div><div class="l">customers monitored</div></div>
+          <div class="metric"><div class="n mono">500+</div><div class="l">customers monitored (~350 at launch)</div></div>
           <div class="metric"><div class="n mono">5&nbsp;min</div><div class="l">refresh cycle</div></div>
-          <div class="metric"><div class="n mono">N&nbsp;&rarr;&nbsp;1</div><div class="l">per customer calls &rarr; single read</div></div>
+          <div class="metric"><div class="n mono">N&nbsp;&rarr;&nbsp;1</div><div class="l">per-customer calls &rarr; single read</div></div>
         </div>
         <div class="stack">
-          <span class="tag">MariaDB</span><span class="tag">.NET 6 Worker</span><span class="tag">RabbitMQ</span>
+          <span class="tag">.NET Worker</span><span class="tag">RabbitMQ</span><span class="tag">Redis</span><span class="tag">MariaDB / MySQL</span>
           <span class="tag">REST API</span><span class="tag">React / TypeScript</span><span class="tag">EF Core</span>
         </div>
         <div class="readlinks">
@@ -77,44 +76,44 @@
       </div>
     </div>
 
-    <!-- API consolidation -->
+    <!-- EDI Cataloger -->
     <div class="entry">
-      <div class="kind">Optimization</div>
+      <div class="kind">Workflow design</div>
       <div>
-        <h3>Transaction API consolidation</h3>
-        <p>Collapsed two parallel transaction endpoints of ~1,500 lines each into a single <b>direction parameterized API</b> of ~250 lines returning inbound, outbound, or combined results roughly a 90% reduction in code, and far easier to diagnose.</p>
+        <h3>EDI Cataloger: A guided workflow for live integration configs</h3>
+        <p>Replaced <b>direct SQL updates to live EDI configuration</b> with a validated, step-by-step workflow that saves related customer, site, and transaction records together, previews the downstream cataloging string, and records every change. The product owner adopted the pattern as the <b>standard for all integration configurations.</b></p>
         <div class="metrics">
-          <div class="metric"><div class="n mono">~90%</div><div class="l">less code</div></div>
-          <div class="metric"><div class="n mono">2&nbsp;&rarr;&nbsp;1</div><div class="l">endpoints consolidated</div></div>
-          <div class="metric"><div class="n mono">+&nbsp;Combined</div><div class="l">new capability</div></div>
+          <div class="metric"><div class="n mono">SQL&nbsp;&rarr;&nbsp;UI</div><div class="l">no more direct DB edits</div></div>
+          <div class="metric"><div class="n mono">1 save</div><div class="l">related records confirmed together</div></div>
+          <div class="metric"><div class="n mono">Standard</div><div class="l">pattern for all integration configs</div></div>
         </div>
         <div class="stack">
-          <span class="tag">C# / .NET</span><span class="tag">REST API</span><span class="tag">MariaDB</span>
+          <span class="tag">React / TypeScript</span><span class="tag">Material UI</span><span class="tag">.NET REST API</span><span class="tag">MariaDB / MySQL</span>
         </div>
         <div class="readlinks">
-          <a href="work/api-consolidation.html">Read case study</a>
-          <a class="pdf" href="assets/APIConsolidation_CaseStudy.pdf">Download PDF</a>
+          <a href="work/edi-cataloger.html">Read case study</a>
+          <a class="pdf" href="assets/EDI_Cataloger_Case_Study.pdf">Download PDF</a>
         </div>
       </div>
     </div>
 
-    <!-- DB migration -->
+    <!-- Aperia -->
     <div class="entry">
-      <div class="kind">Migration</div>
+      <div class="kind">Event-driven integration</div>
       <div>
-        <h3>MariaDB → MySQL migration</h3>
-        <p>Sole developer for a database migration across <b>two production applications,</b>adapting .NET connection strings, OpenShift secrets, stored procedures, and SSIS packages for MySQL compatibility, in coordination with the DBA and BA teams.</p>
+        <h3>Aperia Tire Alerts: Event-driven tire health monitoring</h3>
+        <p>Built a RabbitMQ consumer that turns a stream of <b>repeated, loosely structured tire alerts</b> into a MongoDB collection of only active issues, with stale-message protection, cached enrichment from a rate-limited partner API, and no silent drops, surfaced in Fleet View as <b>severity filters and a per-tire pressure diagram.</b></p>
         <div class="metrics">
-          <div class="metric"><div class="n mono">2 apps</div><div class="l">migrated</div></div>
-          <div class="metric"><div class="n mono">4 layers</div><div class="l">config, secrets, procs, ETL</div></div>
+          <div class="metric"><div class="n mono">1 doc</div><div class="l">per real-world issue</div></div>
+          <div class="metric"><div class="n mono">~1 call</div><div class="l">to the partner API per tractor</div></div>
+          <div class="metric"><div class="n mono">SSIS retired</div><div class="l">by a safeguarded sync job</div></div>
         </div>
         <div class="stack">
-          <span class="tag">MariaDB → MySQL</span><span class="tag">.NET</span><span class="tag">OpenShift</span>
-          <span class="tag">Stored procedures</span><span class="tag">SSIS</span>
+          <span class="tag">.NET 8 Worker</span><span class="tag">RabbitMQ</span><span class="tag">MongoDB</span><span class="tag">MySQL</span><span class="tag">SQL Server</span><span class="tag">React / TypeScript</span>
         </div>
         <div class="readlinks">
-          <a href="work/database-migration.html">Read case study</a>
-          <a class="pdf" href="assets/DatabaseMigration_CaseStudy.pdf">Download PDF</a>
+          <a href="work/aperia.html">Read case study</a>
+          <a class="pdf" href="assets/Aperia_Tire_Alerts_Case_Study.pdf">Download PDF</a>
         </div>
       </div>
     </div>
@@ -124,14 +123,14 @@
       <div class="kind">Systems design</div>
       <div>
         <h3>Audit history pattern: One design, every entity</h3>
-        <p>Designed a <b>standardized write time snapshot pattern</b> applied uniformly across ~9 configuration entities append only history tables, each record surfacing its full version history (current values plus every prior version, by whom and when) on its own details page with a documented recipe to extend it to new entities.</p>
+        <p>Designed a <b>standardized write-time snapshot pattern</b> now used on every IMPACT configuration entity: append-only history tables, with each record surfacing its full version history (current values plus every prior version, by whom and when) on its own details page, and a documented recipe to extend it to new entities.</p>
         <div class="metrics">
-          <div class="metric"><div class="n mono">~9</div><div class="l">entities, one pattern</div></div>
+          <div class="metric"><div class="n mono">Every</div><div class="l">IMPACT config entity, one pattern</div></div>
           <div class="metric"><div class="n mono">Append only</div><div class="l">immutable history</div></div>
           <div class="metric"><div class="n mono">Per record</div><div class="l">full version history</div></div>
         </div>
         <div class="stack">
-          <span class="tag">C# / .NET</span><span class="tag">EF Core</span><span class="tag">MariaDB</span><span class="tag">React / TypeScript</span>
+          <span class="tag">C# / .NET</span><span class="tag">EF Core</span><span class="tag">MariaDB / MySQL</span><span class="tag">React / TypeScript</span>
         </div>
         <div class="readlinks">
           <a href="work/audit-history.html">Read case study</a>
@@ -141,10 +140,11 @@
     </div>
   </section>
 
-  <section id="approach" class="approach">
+    <section id="approach" class="approach">
     <div class="sec-head"><h2>How I work</h2><span class="rule"></span></div>
-    <p>I tend to operate as developer, analyst, and DevOps engineer at once translating loose requirements into scoped work, then carrying it from data model to deployment. That means designing the schema and stored procedures, building the .NET APIs, workers, and RabbitMQ consumers, and delivering the React front end, plus owning the OpenShift CI/CD pipeline that ships it.</p>
-    <p>I look for <b>the architectural problem behind the ticket,</b> the client side aggregation that should live on the server, the two verbose endpoints that should be one. And I implement AI assisted workflows (Claude Code, Copilot) to move faster reducing the tedium of boilerplate setup and troubleshooting, while reviewing every generated change for correctness, security, and fit before it reaches production.</p>
+    <p>I do my best work when I am in the room from the start, when someone says "we have this idea, how do we deliver it?" I work with architects, product owners, designers, and operations to turn loose requirements into a design that accounts for the whole process: where the data lands, how it is synced and processed, how the read and write APIs are shaped, and what the front end needs to make the result easy to use. Then I carry that design through build, deployment on OpenShift, and validation before release.</p>
+    <p>I look for <b>the architectural problem behind the ticket:</b> the client-side aggregation that should live on the server, the direct SQL edits that should be a guided workflow, the stream of repeated alerts that should become one current record, the one-off audit tables that should be a single reusable pattern. I design for what happens when things go wrong, too: stale data, bad input, partial loads, and messages that arrive twice or out of order.</p>
+    <p>I use AI-assisted tools (Claude Code, Copilot) to move faster on boilerplate and troubleshooting, and I review every generated change for correctness, security, and architectural fit before it reaches production.</p>
   </section>
 
 </div>
@@ -152,7 +152,7 @@
 <footer id="contact">
   <div class="wrap">
     <h2>Get in touch</h2>
-    <p>Open to full stack level III and senior engineering roles in the Philadelphia / South Jersey area.</p>
+    <p>Open to senior engineer, tech lead, and application or solutions architect roles in the Philadelphia / South Jersey area or remote.</p>
     <div class="links">
       <a href="mailto:cmrandall.business@gmail.com">cmrandall.business@gmail.com</a>
       <a href="https://www.linkedin.com/in/connormrandall">LinkedIn</a>
